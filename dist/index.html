@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Julianstown Golf Club — Golf Course & Pitch & Putt, Co. Meath</title>
+  <meta name="description" content="12-hole parkland golf course and 18-hole pitch & putt in Julianstown, Co. Meath. Open 7 days, pay & play welcome. Close to Balbriggan, Skerries, and North Dublin.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cormorant Garamond', 'Georgia', 'serif'],
+            body: ['DM Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --forest:  #194719;
+      --green:   #266B26;
+      --orange:  #F07830;
+      --cream:   #F8F5EE;
+      --text:    #1A1A1A;
+      --muted:   #5A6672;
+      --shadow-card:  0 2px 16px rgba(25,71,25,0.08), 0 1px 4px rgba(25,71,25,0.05);
+      --shadow-hover: 0 12px 40px rgba(25,71,25,0.16), 0 2px 8px rgba(25,71,25,0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Typography ─── */
+    .disp {
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+    }
+
+    .label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: var(--orange);
+    }
+
+    .rule {
+      width: 2.75rem;
+      height: 3px;
+      background: var(--orange);
+      border-radius: 2px;
+    }
+
+    /* ─── Buttons ─── */
+    .btn {
+      display: inline-block;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.34,1.56,0.64,1),
+                  box-shadow 0.22s ease,
+                  background 0.15s ease;
+    }
+    .btn:focus-visible { outline: 3px solid rgba(240,120,48,0.55); outline-offset: 3px; }
+    .btn:active        { transform: translateY(1px) !important; }
+
+    .btn-orange {
+      background: var(--orange);
+      color: #fff;
+      padding: 0.7rem 1.6rem;
+      box-shadow: 0 2px 14px rgba(240,120,48,0.30);
+    }
+    .btn-orange:hover {
+      background: #d96820;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 26px rgba(240,120,48,0.42);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #fff;
+      padding: 0.7rem 1.6rem;
+      border: 1.5px solid rgba(255,255,255,0.65);
+    }
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.10);
+      border-color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .btn-forest {
+      background: var(--forest);
+      color: #fff;
+      padding: 0.75rem 1.8rem;
+    }
+    .btn-forest:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(25,71,25,0.30);
+    }
+
+    /* ─── Nav ─── */
+    .nav-link {
+      position: relative;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--forest);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: color 0.18s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1.5px;
+      background: var(--orange);
+      transition: width 0.25s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .nav-link:hover { color: var(--orange); }
+    .nav-link:hover::after { width: 100%; }
+
+    /* ─── Hero ─── */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+    .hero__bg {
+      position: absolute; inset: 0;
+      background-image: url('images/image_04.jpg');
+      background-size: cover;
+      background-position: center 55%;
+      transform: scale(1.04);
+      transition: transform 9s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .hero__bg.loaded { transform: scale(1); }
+    .hero__vignette {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(8,22,8,0.04)   0%,
+        rgba(8,22,8,0.10)  35%,
+        rgba(8,22,8,0.60)  72%,
+        rgba(8,22,8,0.82) 100%
+      );
+    }
+
+    /* ─── Stats bar ─── */
+    .stat-bar {
+      background: var(--forest);
+    }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 2rem;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.50);
+      margin-top: 0.2rem;
+    }
+
+    /* ─── Sections ─── */
+    .section-cream  { background: var(--cream); }
+    .section-white  { background: #fff; }
+    .section-forest {
+      background: var(--forest);
+      position: relative;
+      overflow: hidden;
+    }
+    .section-forest::before {
+      content: '';
+      position: absolute;
+      top: -60%; right: -8%;
+      width: 55%; height: 210%;
+      background: radial-gradient(ellipse at center, rgba(38,107,38,0.45), transparent 68%);
+      pointer-events: none;
+    }
+
+    /* ─── Photo block ─── */
+    .photo {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+    .photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.25,0.46,0.45,0.94);
+      display: block;
+    }
+    .photo:hover img { transform: scale(1.04); }
+
+    /* ─── Cards ─── */
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid rgba(25,71,25,0.07);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1),
+                  box-shadow 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+    .card-orange-top { border-top: 3px solid var(--orange); }
+
+    /* ─── Facility icon ─── */
+    .f-icon {
+      width: 42px; height: 42px;
+      flex-shrink: 0;
+      background: rgba(240,120,48,0.10);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ─── Mobile menu ─── */
+    #mob-menu {
+      display: none;
+      position: fixed; inset: 0;
+      background: var(--forest);
+      z-index: 200;
+      flex-direction: column;
+      padding: 5.5rem 2.25rem 2.25rem;
+      gap: 1.25rem;
+    }
+    #mob-menu.open { display: flex; }
+    .mob-link {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.25rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.80);
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+    .mob-link:hover { color: var(--orange); }
+
+    /* ─── Dot bullet ─── */
+    .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--orange);
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    /* ─── Noise texture (depth) ─── */
+    .noise::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.80' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      background-size: 128px;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    /* ─── Scroll reveal ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease,
+                  transform 0.65s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal.delay-1 { transition-delay: 0.10s; }
+    .reveal.delay-2 { transition-delay: 0.20s; }
+    .reveal.delay-3 { transition-delay: 0.30s; }
+
+    /* ─── Accessibility ─── */
+    @media (prefers-reduced-motion: reduce) {
+      .hero__bg, .reveal, .card, .photo img, .btn {
+        transition: none !important; animation: none !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border-width: 0;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      top: -100px; left: 1rem;
+      background: var(--orange); color: #fff;
+      padding: 0.5rem 1rem; border-radius: 0 0 8px 8px;
+      font-weight: 600; z-index: 9999;
+      transition: top 0.15s;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* ─── Check list ─── */
+    .check-row {
+      display: flex; gap: 0.75rem;
+      align-items: flex-start;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid rgba(25,71,25,0.08);
+    }
+    .check-row:last-child { border-bottom: none; }
+
+    /* ─── Contact ─── */
+    .contact-link {
+      display: flex; align-items: center; gap: 1rem;
+      text-decoration: none;
+    }
+    .contact-icon {
+      width: 50px; height: 50px;
+      border-radius: 13px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+  </style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- ══════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════ -->
+<header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/96 backdrop-blur-sm" style="border-bottom: 1px solid transparent; transition: border-color 0.3s ease, box-shadow 0.3s ease;">
+  <nav class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between" style="height: 64px;" aria-label="Main navigation">
+
+    <!-- Logo -->
+    <a href="#" aria-label="Julianstown Golf Club — home" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
+      <div style="width:36px; height:36px; border-radius:50%; background:var(--forest); overflow:hidden; flex-shrink:0;">
+        <img src="images/og_image.jpg" alt="" aria-hidden="true"
+             style="width:100%; height:100%; object-fit:cover; object-position:center; transform:scale(1.6) translateY(4px);">
+      </div>
+      <div>
+        <span class="disp font-semibold block" style="font-size:1.15rem; color:var(--forest); line-height:1.1;">Julianstown</span>
+        <span style="font-size:0.6rem; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:var(--orange); line-height:1;">Golf Club</span>
+      </div>
+    </a>
+
+    <!-- Desktop links -->
+    <div class="hidden md:flex items-center gap-8" role="list">
+      <a href="#course"    class="nav-link" role="listitem">Golf Course</a>
+      <a href="#pitchputt" class="nav-link" role="listitem">Pitch & Putt</a>
+      <a href="#payplay"   class="nav-link" role="listitem">Pay & Play</a>
+      <a href="#lessons"   class="nav-link" role="listitem">Lessons</a>
+      <a href="#contact"   class="nav-link" role="listitem">Contact</a>
+    </div>
+
+    <!-- Desktop CTA -->
+    <div class="hidden md:flex items-center gap-5">
+      <a href="tel:0874178290" class="nav-link text-sm" style="font-weight:500;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+             style="display:inline;vertical-align:-2px;margin-right:4px;" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.07 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 9 9l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 24 18z"/>
+        </svg>
+        087 417 8290
+      </a>
+      <a href="#contact" class="btn btn-orange">Book a Round</a>
+    </div>
+
+    <!-- Hamburger -->
+    <button id="mob-toggle" class="md:hidden p-2 rounded-md" style="color:var(--forest);"
+            aria-label="Open navigation menu" aria-expanded="false" aria-controls="mob-menu">
+      <svg id="ic-open"  width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+      <svg id="ic-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="hidden">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </nav>
+</header>
+
+<!-- Mobile Menu -->
+<div id="mob-menu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <button id="mob-close" style="position:absolute;top:18px;right:18px;padding:8px;color:rgba(255,255,255,0.7);" aria-label="Close navigation menu">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+    </svg>
+  </button>
+  <a href="#course"    class="mob-link" onclick="closeMob()">Golf Course</a>
+  <a href="#pitchputt" class="mob-link" onclick="closeMob()">Pitch & Putt</a>
+  <a href="#payplay"   class="mob-link" onclick="closeMob()">Pay & Play</a>
+  <a href="#lessons"   class="mob-link" onclick="closeMob()">Golf Lessons</a>
+  <a href="#contact"   class="mob-link" onclick="closeMob()">Contact</a>
+  <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.12);">
+    <p style="font-size:0.85rem;color:rgba(255,255,255,0.45);margin-bottom:1rem;">087 417 8290 · 087 902 5480</p>
+    <a href="#contact" class="btn btn-orange" style="display:block;text-align:center;" onclick="closeMob()">Book a Round</a>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<main id="main">
+<section class="hero noise" aria-label="Welcome to Julianstown Golf Club">
+  <div class="hero__bg" id="heroBg" role="img" aria-label="Aerial view of Julianstown Golf Club's parkland course under blue skies"></div>
+  <div class="hero__vignette"></div>
+
+  <!-- Open badge -->
+  <div style="position:absolute;top:80px;left:0;right:0;display:flex;justify-content:center;z-index:10;padding:0 1rem;">
+    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(240,120,48,0.88);backdrop-filter:blur(10px);padding:6px 16px;border-radius:100px;color:white;font-size:0.75rem;font-weight:500;letter-spacing:0.04em;">
+      <span style="width:7px;height:7px;border-radius:50%;background:#fff;" class="animate-pulse" aria-hidden="true"></span>
+      Open 7 Days · Pay & Play Welcome · All Year Round
+    </div>
+  </div>
+
+  <div style="position:relative;z-index:10;" class="max-w-7xl mx-auto px-5 sm:px-8 pb-16 sm:pb-24 pt-8 w-full">
+    <div style="max-width: 640px;">
+      <p class="label mb-4" style="color:rgba(240,120,48,0.92);">Julianstown, Co. Meath</p>
+      <h1 class="disp text-white mb-5"
+          style="font-size:clamp(2.8rem,7.5vw,5.2rem);font-weight:600;text-shadow:0 2px 24px rgba(0,0,0,0.25);">
+        Golf the Way<br>It Should Be
+      </h1>
+      <p style="color:rgba(255,255,255,0.78);font-size:1.08rem;line-height:1.72;font-weight:300;max-width:520px;margin-bottom:2rem;">
+        12-hole parkland course and Meath's finest pitch & putt — set in the rolling countryside 20 minutes from Balbriggan and Skerries.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+        <a href="#course"  class="btn btn-orange" style="padding:0.8rem 1.9rem;">Explore the Course</a>
+        <a href="#contact" class="btn btn-ghost"  style="padding:0.8rem 1.9rem;">Get in Touch</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     STATS BAR
+══════════════════════════════════════ -->
+<div class="stat-bar" aria-label="Key facts about Julianstown Golf Club">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-5">
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;" class="md:grid-cols-4 md:divide-x" id="stats-grid">
+      <div style="text-align:center;padding:0 1rem;">
+        <div class="stat-num text-white">12</div>
+        <div class="stat-label">Hole Parkland</div>
+      </div>
+      <div style="text-align:center;padding:0 1rem;border-left:1px solid rgba(255,255,255,0.10);">
+        <div class="stat-num text-white">18</div>
+        <div class="stat-label">Hole Pitch & Putt</div>
+      </div>
+      <div style="text-align:center;padding:0 1rem;border-left:1px solid rgba(255,255,255,0.10);">
+        <div class="stat-num" style="color:var(--orange);">7</div>
+        <div class="stat-label">Days a Week</div>
+      </div>
+      <div style="text-align:center;padding:0 1rem;border-left:1px solid rgba(255,255,255,0.10);">
+        <div class="stat-num text-white" style="font-size:1.5rem;letter-spacing:-0.01em;">All Year</div>
+        <div class="stat-label">Open Year Round</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     ABOUT
+══════════════════════════════════════ -->
+<section class="section-cream py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div style="display:grid;gap:3rem;" class="md:grid-cols-2 md:gap-20 items-center">
+
+      <div class="reveal">
+        <p class="label mb-3">About the Club</p>
+        <div class="rule mb-6"></div>
+        <h2 class="disp mb-5" style="font-size:clamp(2rem,4vw,3.1rem);color:var(--forest);font-weight:600;">
+          A Course Open to Everyone Who Loves Golf
+        </h2>
+        <p style="line-height:1.78;color:var(--muted);margin-bottom:1rem;">
+          Julianstown Golf Club is a long-established parkland club set on natural, well-drained land in Julianstown Village, County Meath. We offer world-class golfing facilities that welcome players of every skill level — from first-timers to experienced competitors.
+        </p>
+        <p style="line-height:1.78;color:var(--muted);margin-bottom:2rem;">
+          Annual memberships are available, and our pay & play policy means anyone can show up and enjoy a great game without commitment. Located close to Balbriggan, Skerries, Drogheda, and North County Dublin — one of the most accessible courses in the region.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:0.6rem;">
+          <div style="display:flex;align-items:center;gap:8px;font-size:0.875rem;font-weight:500;color:var(--forest);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Annual memberships available — competitive rates
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:0.875rem;font-weight:500;color:var(--forest);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Well-drained natural land — open even in wet weather
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:0.875rem;font-weight:500;color:var(--forest);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Professional instructors · Club & trolley hire on site
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal delay-1 photo" style="height:420px;box-shadow:0 20px 60px rgba(25,71,25,0.18);">
+        <img src="images/image_06.jpg"
+             alt="Golf ball on the Julianstown course at golden sunset" loading="lazy">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,transparent 55%,rgba(25,71,25,0.25));border-radius:16px;pointer-events:none;"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     GOLF COURSE
+══════════════════════════════════════ -->
+<section id="course" class="section-white py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div style="display:grid;gap:3rem;" class="md:grid-cols-2 md:gap-20 items-center">
+
+      <!-- Photo -->
+      <div class="reveal order-2 md:order-1 photo" style="height:500px;box-shadow:0 20px 60px rgba(25,71,25,0.16);">
+        <img src="images/image_07.jpg"
+             alt="Manicured greens and tree-lined fairways at Julianstown Golf Club" loading="lazy">
+      </div>
+
+      <!-- Text -->
+      <div class="reveal delay-1 order-1 md:order-2">
+        <p class="label mb-3">Golf Course</p>
+        <div class="rule mb-6"></div>
+        <h2 class="disp mb-5" style="font-size:clamp(2rem,4vw,3.1rem);color:var(--forest);font-weight:600;">
+          12-Hole Parkland Course
+        </h2>
+        <p style="line-height:1.78;color:var(--muted);margin-bottom:1.5rem;">
+          Our five-par parkland course challenges beginners and seasoned players alike. Regularly maintained greens, strategic bunkers, tree-lined fairways, lake hazards, and water features make every round a different experience.
+        </p>
+
+        <div style="display:flex;flex-direction:column;gap:0.85rem;margin-bottom:2rem;">
+          <div style="display:flex;gap:10px;align-items:flex-start;">
+            <div class="dot"></div>
+            <p style="font-size:0.875rem;line-height:1.65;color:var(--text);">
+              <strong>12-hole layout</strong> — 4 par threes, 5 par fours and a dramatic lake fairway
+            </p>
+          </div>
+          <div style="display:flex;gap:10px;align-items:flex-start;">
+            <div class="dot"></div>
+            <p style="font-size:0.875rem;line-height:1.65;color:var(--text);">
+              <strong>Open all year</strong> — natural well-drained land means we never close for waterlogging
+            </p>
+          </div>
+          <div style="display:flex;gap:10px;align-items:flex-start;">
+            <div class="dot"></div>
+            <p style="font-size:0.875rem;line-height:1.65;color:var(--text);">
+              <strong>Club & trolley hire</strong> — play a full round without bringing your own equipment
+            </p>
+          </div>
+          <div style="display:flex;gap:10px;align-items:flex-start;">
+            <div class="dot"></div>
+            <p style="font-size:0.875rem;line-height:1.65;color:var(--text);">
+              <strong>Short-notice bookings</strong> — call ahead and tee off the same day
+            </p>
+          </div>
+        </div>
+
+        <a href="#contact" class="btn btn-forest">Book a Tee Time →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     PITCH & PUTT
+══════════════════════════════════════ -->
+<section id="pitchputt" class="section-forest noise py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+    <div class="reveal" style="text-align:center;margin-bottom:3.5rem;">
+      <p class="label mb-3" style="color:rgba(240,120,48,0.92);">Pitch & Putt</p>
+      <div class="rule mx-auto mb-6"></div>
+      <h2 class="disp text-white mb-4" style="font-size:clamp(2rem,4.5vw,3.3rem);font-weight:600;">
+        The Largest Pitch & Putt in Meath
+      </h2>
+      <p style="color:rgba(255,255,255,0.68);max-width:560px;margin:0 auto;line-height:1.75;font-size:1.05rem;">
+        18 holes of par-3 pitch & putt — including a TPC Sawgrass-inspired island green that turns every visit into a memorable occasion.
+      </p>
+    </div>
+
+    <div style="display:grid;gap:1.75rem;" class="md:grid-cols-5 items-center">
+
+      <!-- Island green photo -->
+      <div class="reveal md:col-span-3 photo" style="height:460px;box-shadow:0 20px 60px rgba(0,0,0,0.40);">
+        <img src="images/image_03.jpg"
+             alt="The TPC Sawgrass-inspired island green at Julianstown Golf Club, surrounded by water" loading="lazy">
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:1.25rem 1.5rem;background:linear-gradient(to top,rgba(8,22,8,0.78),transparent);border-radius:0 0 16px 16px;pointer-events:none;">
+          <span style="color:rgba(255,255,255,0.88);font-size:0.8rem;font-weight:500;">
+            The signature island green — inspired by TPC Sawgrass
+          </span>
+        </div>
+      </div>
+
+      <!-- Feature cards -->
+      <div class="reveal delay-1 md:col-span-2" style="display:flex;flex-direction:column;gap:1.1rem;">
+
+        <div class="card card-orange-top" style="padding:1.5rem;">
+          <h3 class="disp font-semibold mb-1" style="font-size:1.25rem;color:var(--forest);">Ideal for All Levels</h3>
+          <p style="font-size:0.875rem;line-height:1.68;color:var(--muted);">Perfect for beginners and experienced players alike. A great way to sharpen your short game without the full-round commitment.</p>
+        </div>
+
+        <div class="card card-orange-top" style="padding:1.5rem;">
+          <h3 class="disp font-semibold mb-1" style="font-size:1.25rem;color:var(--forest);">Society & Group Days</h3>
+          <p style="font-size:0.875rem;line-height:1.68;color:var(--muted);">Group and society bookings welcome. Great for team outings, fundraisers, and social golf days — we can accommodate large parties.</p>
+        </div>
+
+        <div class="card card-orange-top" style="padding:1.5rem;">
+          <h3 class="disp font-semibold mb-1" style="font-size:1.25rem;color:var(--forest);">Short Game Improvement</h3>
+          <p style="font-size:0.875rem;line-height:1.68;color:var(--muted);">One of the most effective tools for lowering your handicap. Build precision, consistency, and confidence around the green.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     PAY & PLAY
+══════════════════════════════════════ -->
+<section id="payplay" class="section-cream py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div style="display:grid;gap:3rem;" class="md:grid-cols-2 md:gap-20 items-center">
+
+      <div class="reveal">
+        <p class="label mb-3">Pay & Play</p>
+        <div class="rule mb-6"></div>
+        <h2 class="disp mb-5" style="font-size:clamp(2rem,4vw,3.1rem);color:var(--forest);font-weight:600;">
+          No Membership?<br>No Problem.
+        </h2>
+        <p style="line-height:1.78;color:var(--muted);margin-bottom:1rem;">
+          Julianstown Golf Club welcomes non-members every single day. Our pay & play policy means you show up, pay, and play — no annual fees, no joining lists. Golf how it should be.
+        </p>
+        <p style="line-height:1.78;color:var(--muted);margin-bottom:2rem;">
+          Visiting golfers can obtain an official <strong style="color:var(--forest);">Handicap Index through iGolf</strong>, recognised by the World Handicap System — competitive credentials, no membership required.
+        </p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem;">
+          <div class="card" style="padding:1.25rem;text-align:center;">
+            <span class="disp font-semibold block" style="font-size:1.9rem;color:var(--orange);">iGolf</span>
+            <span style="font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.12em;font-weight:600;">Official Handicap</span>
+          </div>
+          <div class="card" style="padding:1.25rem;text-align:center;">
+            <span class="disp font-semibold block" style="font-size:1.9rem;color:var(--forest);">WHS</span>
+            <span style="font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.12em;font-weight:600;">World Handicap System</span>
+          </div>
+        </div>
+
+        <a href="#contact" class="btn btn-orange" style="padding:0.8rem 1.9rem;">Plan Your Visit →</a>
+      </div>
+
+      <div class="reveal delay-1 photo" style="height:460px;box-shadow:0 20px 60px rgba(25,71,25,0.16);">
+        <img src="images/image_05.jpg"
+             alt="Golf bags on the fairway and island green at Julianstown Golf Club" loading="lazy">
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     FACILITIES
+══════════════════════════════════════ -->
+<section class="section-white py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+    <div class="reveal" style="text-align:center;margin-bottom:3.5rem;">
+      <p class="label mb-3">Facilities</p>
+      <div class="rule mx-auto mb-6"></div>
+      <h2 class="disp mb-4" style="font-size:clamp(2rem,4vw,3.1rem);color:var(--forest);font-weight:600;">
+        Everything You Need for a Great Round
+      </h2>
+      <p style="color:var(--muted);max-width:480px;margin:0 auto;line-height:1.72;">
+        Modern facilities in a comfortable clubhouse — so every visit feels effortless.
+      </p>
+    </div>
+
+    <div style="display:grid;gap:1.25rem;" class="sm:grid-cols-2 lg:grid-cols-3">
+
+      <div class="card reveal" style="padding:1.75rem;">
+        <div class="f-icon mb-4">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.8" aria-hidden="true">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/>
+          </svg>
+        </div>
+        <h3 style="font-weight:600;color:var(--forest);margin-bottom:0.4rem;">Modern Clubhouse</h3>
+        <p style="font-size:0.875rem;line-height:1.68;color:var(--muted);">Comfortable clubhouse with full refreshment facilities. Nespresso coffee served after your round.</p>
+      </div>
+
+      <div class="card reveal delay-1" style="padding:1.75rem;">
+        <div class="f-icon mb-4">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.8" aria-hidden="true">
+            <rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/>
+            <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+          </svg>
+        </div>
+        <h3 style="font-weight:600;color:var(--forest);margin-bottom:0.4rem;">Car & Bus Parking</h3>
+        <p style="font-size:0.875rem;line-height:1.68;color:var(--muted);">Ample parking for cars and coaches. Large groups and society outings always welcome.</p>
+      </div>
+
+      <div class="card reveal delay-2" style="padding:1.75rem;">
+        <div class="f-icon mb-4">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.8" aria-hidden="true">
+            <line x1="6" y1="3" x2="6" y2="21"/><line x1="18" y1="3" x2="18" y2="21"/>
+            <path d="M6 8h8a4 4 0 0 1 0 8H6"/>
+          </svg>
+        </div>
+        <h3 style="font-weight:600;color:var(--forest);margin-bottom:0.4rem;">Club & Trolley Hire</h3>
+        <p style="font-size:0.875rem;line-height:1.68;color:var(--muted);">Arrive without equipment and still enjoy a full round. Hire available on the day, no booking required.</p>
+      </div>
+
+      <div class="card reveal" style="padding:1.75rem;">
+        <div class="f-icon mb-4">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.8" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+        </div>
+        <h3 style="font-weight:600;color:var(--forest);margin-bottom:0.4rem;">Official Scorecards</h3>
+        <p style="font-size:0.875rem;line-height:1.68;color:var(--muted);">Official scorecards provided for every round. Track your game and measure improvement over time.</p>
+      </div>
+
+      <div class="card reveal delay-1" style="padding:1.75rem;">
+        <div class="f-icon mb-4">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.8" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+        </div>
+        <h3 style="font-weight:600;color:var(--forest);margin-bottom:0.4rem;">Changing Facilities</h3>
+        <p style="font-size:0.875rem;line-height:1.68;color:var(--muted);">Separate gents and ladies changing facilities — comfortable for all golfers after their round.</p>
+      </div>
+
+      <!-- Open card — highlighted -->
+      <div class="card reveal delay-2" style="padding:1.75rem;background:var(--forest);">
+        <div class="f-icon mb-4" style="background:rgba(240,120,48,0.18);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+        </div>
+        <h3 style="font-weight:600;color:#fff;margin-bottom:0.4rem;">Open 7 Days a Week</h3>
+        <p style="font-size:0.875rem;line-height:1.68;color:rgba(255,255,255,0.58);">Both the parkland course and pitch & putt are open every day, all year round — come whenever suits.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     GOLF LESSONS
+══════════════════════════════════════ -->
+<section id="lessons" class="section-cream py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div style="display:grid;gap:3rem;" class="md:grid-cols-2 md:gap-20 items-center">
+
+      <!-- Photo -->
+      <div class="reveal photo" style="height:480px;box-shadow:0 20px 60px rgba(25,71,25,0.16);position:relative;">
+        <img src="images/image_08.jpg"
+             alt="Tree-lined fairway walk at Julianstown Golf Club" loading="lazy">
+        <!-- Discount badge -->
+        <div style="position:absolute;top:1.25rem;right:1.25rem;background:var(--orange);color:#fff;padding:0.45rem 0.9rem;border-radius:8px;font-size:0.78rem;font-weight:600;letter-spacing:0.02em;box-shadow:0 4px 16px rgba(240,120,48,0.4);">
+          Block Booking Discounts
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="reveal delay-1">
+        <p class="label mb-3">Golf Lessons</p>
+        <div class="rule mb-6"></div>
+        <h2 class="disp mb-5" style="font-size:clamp(2rem,4vw,3.1rem);color:var(--forest);font-weight:600;">
+          Learn from the Professionals
+        </h2>
+        <p style="line-height:1.78;color:var(--muted);margin-bottom:1.75rem;">
+          Our professional golf instructors bring years of playing and coaching experience. Whether you're picking up a club for the first time or aiming to break your personal best, there's a lesson designed for you.
+        </p>
+
+        <div style="display:flex;flex-direction:column;margin-bottom:2rem;">
+          <div class="check-row">
+            <div class="dot" style="margin-top:5px;flex-shrink:0;"></div>
+            <span style="font-size:0.875rem;font-weight:500;color:var(--text);">Beginner lessons — adults and children welcome</span>
+          </div>
+          <div class="check-row">
+            <div class="dot" style="margin-top:5px;flex-shrink:0;"></div>
+            <span style="font-size:0.875rem;font-weight:500;color:var(--text);">Advanced coaching to improve swing and lower handicap</span>
+          </div>
+          <div class="check-row">
+            <div class="dot" style="margin-top:5px;flex-shrink:0;"></div>
+            <span style="font-size:0.875rem;font-weight:500;color:var(--text);">Pitch & putt and putting-specific sessions available</span>
+          </div>
+          <div class="check-row">
+            <div class="dot" style="margin-top:5px;flex-shrink:0;"></div>
+            <span style="font-size:0.875rem;font-weight:500;color:var(--text);">Discounts on block bookings — free quotation provided</span>
+          </div>
+        </div>
+
+        <a href="#contact" class="btn btn-orange" style="padding:0.8rem 1.9rem;">Get a Free Quote →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     CONTACT
+══════════════════════════════════════ -->
+<section id="contact" class="section-forest noise py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div style="display:grid;gap:3rem;" class="md:grid-cols-2 md:gap-20 items-start">
+
+      <!-- Left: contact details -->
+      <div class="reveal">
+        <p class="label mb-3" style="color:rgba(240,120,48,0.92);">Get in Touch</p>
+        <div class="rule mb-6"></div>
+        <h2 class="disp text-white mb-4" style="font-size:clamp(2rem,4vw,3.1rem);font-weight:600;">Ready to Play?</h2>
+        <p style="color:rgba(255,255,255,0.68);line-height:1.75;font-size:1.05rem;margin-bottom:2.5rem;">
+          Call us to book a tee time, enquire about membership, or arrange a society day. We're easy to reach and happy to help at short notice.
+        </p>
+
+        <!-- Phone 1 -->
+        <a href="tel:0874178290" class="contact-link" style="margin-bottom:1.25rem;">
+          <div class="contact-icon" style="background:rgba(240,120,48,0.15);"
+               onmouseover="this.style.background='rgba(240,120,48,0.28)'"
+               onmouseout="this.style.background='rgba(240,120,48,0.15)'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.07 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 9 9l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 24 18z"/>
+            </svg>
+          </div>
+          <div>
+            <p style="font-size:0.7rem;color:rgba(255,255,255,0.42);font-weight:600;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:2px;">Main</p>
+            <p style="color:#fff;font-weight:600;font-size:1.15rem;transition:color 0.18s ease;"
+               onmouseover="this.style.color='var(--orange)'" onmouseout="this.style.color='#fff'">087 417 8290</p>
+          </div>
+        </a>
+
+        <!-- Phone 2 -->
+        <a href="tel:0879025480" class="contact-link" style="margin-bottom:1.25rem;">
+          <div class="contact-icon" style="background:rgba(240,120,48,0.15);"
+               onmouseover="this.style.background='rgba(240,120,48,0.28)'"
+               onmouseout="this.style.background='rgba(240,120,48,0.15)'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.07 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 9 9l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 24 18z"/>
+            </svg>
+          </div>
+          <div>
+            <p style="font-size:0.7rem;color:rgba(255,255,255,0.42);font-weight:600;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:2px;">Alternative</p>
+            <p style="color:#fff;font-weight:600;font-size:1.15rem;transition:color 0.18s ease;"
+               onmouseover="this.style.color='var(--orange)'" onmouseout="this.style.color='#fff'">087 902 5480</p>
+          </div>
+        </a>
+
+        <!-- WhatsApp -->
+        <a href="https://wa.me/353879025480" target="_blank" rel="noopener noreferrer" class="contact-link" style="margin-bottom:2.5rem;">
+          <div class="contact-icon" style="background:rgba(37,211,102,0.15);"
+               onmouseover="this.style.background='rgba(37,211,102,0.28)'"
+               onmouseout="this.style.background='rgba(37,211,102,0.15)'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+          </div>
+          <div>
+            <p style="font-size:0.7rem;color:rgba(255,255,255,0.42);font-weight:600;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:2px;">WhatsApp</p>
+            <p style="color:#fff;font-weight:600;font-size:1.15rem;transition:color 0.18s ease;"
+               onmouseover="this.style.color='#25D366'" onmouseout="this.style.color='#fff'">Message Us Now</p>
+          </div>
+        </a>
+
+        <!-- Location -->
+        <div style="display:flex;align-items:flex-start;gap:10px;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.75" style="flex-shrink:0;margin-top:2px;" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          <p style="font-size:0.875rem;color:rgba(255,255,255,0.42);line-height:1.65;">
+            Julianstown Village, Co. Meath<br>Close to Balbriggan, Skerries, Drogheda, and North County Dublin
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: info card -->
+      <div class="reveal delay-1">
+        <div style="background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.32);">
+          <div style="height:230px;overflow:hidden;position:relative;">
+            <img src="images/image_01.jpg"
+                 alt="Aerial view of the Julianstown Golf Club course" loading="lazy"
+                 style="width:100%;height:100%;object-fit:cover;object-position:center 30%;">
+            <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(25,71,25,0.55));pointer-events:none;"></div>
+          </div>
+          <div style="padding:1.75rem 2rem 2rem;">
+            <h3 class="disp font-semibold mb-5" style="font-size:1.45rem;color:var(--forest);">Visit Information</h3>
+            <div style="display:flex;flex-direction:column;gap:0;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:0.6rem 0;border-bottom:1px solid rgba(25,71,25,0.08);">
+                <span style="font-size:0.875rem;color:var(--muted);">Opening</span>
+                <span style="font-size:0.875rem;font-weight:600;color:var(--forest);">7 Days · All Year</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:0.6rem 0;border-bottom:1px solid rgba(25,71,25,0.08);">
+                <span style="font-size:0.875rem;color:var(--muted);">Golf Course</span>
+                <span style="font-size:0.875rem;font-weight:600;color:var(--forest);">12-Hole Parkland</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:0.6rem 0;border-bottom:1px solid rgba(25,71,25,0.08);">
+                <span style="font-size:0.875rem;color:var(--muted);">Pitch & Putt</span>
+                <span style="font-size:0.875rem;font-weight:600;color:var(--forest);">18-Hole Par 3</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:0.6rem 0;border-bottom:1px solid rgba(25,71,25,0.08);">
+                <span style="font-size:0.875rem;color:var(--muted);">Pay & Play</span>
+                <span style="font-size:0.875rem;font-weight:600;color:var(--green);">Welcome ✓</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:0.6rem 0;">
+                <span style="font-size:0.875rem;color:var(--muted);">Memberships</span>
+                <span style="font-size:0.875rem;font-weight:600;color:var(--green);">Available ✓</span>
+              </div>
+            </div>
+            <div style="margin-top:1.5rem;display:flex;flex-direction:column;gap:0.75rem;">
+              <a href="tel:0874178290" class="btn btn-orange" style="display:block;text-align:center;padding:0.8rem;">
+                Call 087 417 8290
+              </a>
+              <a href="https://wa.me/353879025480" target="_blank" rel="noopener noreferrer"
+                 style="display:block;text-align:center;padding:0.8rem;background:#25D366;color:#fff;border-radius:8px;font-weight:600;font-size:0.875rem;text-decoration:none;transition:opacity 0.18s ease;"
+                 onmouseover="this.style.opacity='0.88'" onmouseout="this.style.opacity='1'">
+                WhatsApp Us
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+</main>
+
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer style="background:#0c1c0c;border-top:1px solid rgba(255,255,255,0.055);">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12">
+    <div style="display:grid;gap:2.5rem;" class="sm:grid-cols-2 md:grid-cols-4 mb-10">
+
+      <!-- Brand -->
+      <div class="md:col-span-2">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:1rem;">
+          <div style="width:34px;height:34px;border-radius:50%;background:var(--forest);overflow:hidden;flex-shrink:0;">
+            <img src="images/og_image.jpg" alt="" aria-hidden="true"
+                 style="width:100%;height:100%;object-fit:cover;transform:scale(1.6) translateY(4px);">
+          </div>
+          <div>
+            <span class="disp font-semibold text-white block" style="font-size:1.1rem;line-height:1.1;">Julianstown</span>
+            <span style="font-size:0.58rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--orange);line-height:1;">Golf Club</span>
+          </div>
+        </div>
+        <p style="font-size:0.875rem;color:rgba(255,255,255,0.40);line-height:1.72;max-width:270px;">
+          12-hole parkland course and 18-hole pitch & putt in Julianstown, Co. Meath. Open 7 days, all year round.
+        </p>
+      </div>
+
+      <!-- Links -->
+      <div>
+        <h4 style="font-size:0.68rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.28);margin-bottom:1rem;">The Club</h4>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.6rem;">
+          <li><a href="#course"    style="font-size:0.875rem;color:rgba(255,255,255,0.50);text-decoration:none;transition:color 0.18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.50)'">Golf Course</a></li>
+          <li><a href="#pitchputt" style="font-size:0.875rem;color:rgba(255,255,255,0.50);text-decoration:none;transition:color 0.18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.50)'">Pitch & Putt</a></li>
+          <li><a href="#payplay"   style="font-size:0.875rem;color:rgba(255,255,255,0.50);text-decoration:none;transition:color 0.18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.50)'">Pay & Play</a></li>
+          <li><a href="#lessons"   style="font-size:0.875rem;color:rgba(255,255,255,0.50);text-decoration:none;transition:color 0.18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.50)'">Golf Lessons</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 style="font-size:0.68rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.28);margin-bottom:1rem;">Contact</h4>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.6rem;">
+          <li><a href="tel:0874178290" style="font-size:0.875rem;color:rgba(255,255,255,0.50);text-decoration:none;transition:color 0.18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.50)'">087 417 8290</a></li>
+          <li><a href="tel:0879025480" style="font-size:0.875rem;color:rgba(255,255,255,0.50);text-decoration:none;transition:color 0.18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.50)'">087 902 5480</a></li>
+          <li><a href="https://wa.me/353879025480" target="_blank" rel="noopener noreferrer" style="font-size:0.875rem;color:#25D366;text-decoration:none;">WhatsApp</a></li>
+          <li style="font-size:0.875rem;color:rgba(255,255,255,0.30);">Julianstown, Co. Meath</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div style="border-top:1px solid rgba(255,255,255,0.055);padding-top:1.5rem;display:flex;flex-direction:column;gap:0.4rem;" class="sm:flex-row sm:justify-between sm:items-center">
+      <p style="font-size:0.78rem;color:rgba(255,255,255,0.22);">© 2025 Julianstown Golf Club. All rights reserved.</p>
+      <p style="font-size:0.78rem;color:rgba(255,255,255,0.16);">Julianstown · Balbriggan · Skerries · North County Dublin</p>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+// ─── Nav shadow on scroll ───
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 32) {
+    navbar.style.boxShadow = '0 2px 20px rgba(25,71,25,0.09)';
+    navbar.style.borderColor = 'rgba(25,71,25,0.09)';
+  } else {
+    navbar.style.boxShadow = 'none';
+    navbar.style.borderColor = 'transparent';
+  }
+}, { passive: true });
+
+// ─── Hero Ken Burns ───
+const heroBg = document.getElementById('heroBg');
+requestAnimationFrame(() => setTimeout(() => heroBg.classList.add('loaded'), 80));
+
+// ─── Mobile menu ───
+const mobMenu   = document.getElementById('mob-menu');
+const mobToggle = document.getElementById('mob-toggle');
+const icOpen    = document.getElementById('ic-open');
+const icClose   = document.getElementById('ic-close');
+
+function openMob() {
+  mobMenu.classList.add('open');
+  icOpen.classList.add('hidden');
+  icClose.classList.remove('hidden');
+  mobToggle.setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
+}
+function closeMob() {
+  mobMenu.classList.remove('open');
+  icOpen.classList.remove('hidden');
+  icClose.classList.add('hidden');
+  mobToggle.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+
+mobToggle.addEventListener('click', () => mobMenu.classList.contains('open') ? closeMob() : openMob());
+document.getElementById('mob-close').addEventListener('click', closeMob);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMob(); });
+
+// ─── Scroll reveal ───
+const ro = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); }
+  });
+}, { threshold: 0.10, rootMargin: '0px 0px -36px 0px' });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+// ─── Smooth scroll ───
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+
+// ─── Fallback: reveal everything after 800ms (for screenshots / no-scroll) ───
+setTimeout(() => {
+  document.querySelectorAll('.reveal:not(.in)').forEach(el => el.classList.add('in'));
+}, 800);
+
+// ─── Stats bar responsive grid ───
+function fixStatsGrid() {
+  const g = document.getElementById('stats-grid');
+  if (!g) return;
+  if (window.innerWidth >= 768) {
+    g.style.gridTemplateColumns = 'repeat(4,1fr)';
+  } else {
+    g.style.gridTemplateColumns = 'repeat(2,1fr)';
+  }
+}
+fixStatsGrid();
+window.addEventListener('resize', fixStatsGrid, { passive: true });
+</script>
+
+</body>
+</html>
